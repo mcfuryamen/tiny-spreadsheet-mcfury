@@ -51,7 +51,7 @@ const j=(n,a)=>{const q=Q(n);if(q)for(let r=q[2],c,k;r<=q[4];r++)for(c=q[1];c<=q
 for(const x of M.values())if(x.a&&r(x.r*32+x.c,x.r*32+x.c,new Set()))x.v=E('#CIRC!');
 return o.map(rf=>rf+'\t'+m(g(rf.charCodeAt(0)-64,+rf.slice(1)))+'\n').join('');
 }
-const T=/\s*(?:(\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
+const T=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?\d+(?::\$?[A-Z]\$?\d+)?)(?![A-Za-z0-9_.(])|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
 const K=s=>{const o=[];let a=0;while(a<s.length){if(!s.slice(a).trim())break;T.lastIndex=a;const m=T.exec(s);if(!m)throw't';a=T.lastIndex;let k=1;while(m[k]===undefined)k++;o.push(k<3?[0,k==1?+m[1]:m[2].slice(1,-1).replaceAll('""','"')]:[k-2,k==3?m[3].replaceAll('$',''):k==4?m[4].toUpperCase():m[5]])}return o;}
 const y=s=>({c:s.charCodeAt(0)-64,r:+s.slice(1)});
 const G=s=>{const t=K(s);let i=0;const o=v=>t[i]&&t[i][0]==3&&t[i][1]==v;const x=v=>{if(!o(v))throw'e';i++};const b=(n,p)=>()=>{let a=n();while(t[i]&&t[i][0]==3&&p.includes(t[i][1])){const q=t[i++][1];a=[6,q,a,n()]}return a};const p=()=>{const w=t[i++];if(!w)throw'e';if(w[0]==0)return[0,w[1]];if(w[0]==1){const z=w[1].split(':'),a=y(z[0]);if(z.length<2)return[1,a.c,a.r];const c=y(z[1]);return[2,a.c<c.c?a.c:c.c,a.r<c.r?a.r:c.r,a.c>c.c?a.c:c.c,a.r>c.r?a.r:c.r]}if(w[0]==2){if(o('(')){i++;const a=[];if(!o(')')){a.push(d());while(o(',')){i++;a.push(d())}}x(')');return[7,w[1],a]}if(w[1]=='TRUE'||w[1]=='FALSE')return[0,w[1]=='TRUE'];return[3,w[1]]}if(w[1]=='('){const a=d();x(')');return a}throw'u';};const u=()=>o('-')||o('+')?[4,t[i++][1],u()]:p();const c=()=>{let a=u();while(o('%')){i++;a=[5,a]}return a};const d=b(b(b(b(b(c,'^'),'*/'),'+-'),'&'),'=<> < > <= >=');const r=d();if(t[i]!==undefined)throw't';return r;}
